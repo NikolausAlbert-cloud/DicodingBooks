@@ -2,30 +2,31 @@ function main() {
   const baseUrl = 'https://books-api.dicoding.dev';
 
   const getBook = () => {
-    // membuat instance dari XMLHttpRequest
+    // Membuat instance dari XMLHttpRequest
     const xhr = new XMLHttpRequest();
-        
-    // menetapkan callback jika response sukses dan error
+
+    // Menetapkan callback jika response sukses dan error
     xhr.onload = function () {
       const responseJson = JSON.parse(this.responseText);
-  
+
       if (responseJson.error) {
         showResponseMessage(responseJson.message);
       } else {
         renderAllBooks(responseJson.books);
       }
     };
-  
+
     xhr.onerror = function () {
       showResponseMessage();
     };
-  
+
     // Membuat GET request dan menetapkan target URL
     xhr.open('GET', `${baseUrl}/list`);
-  
+
     // Mengirimkan request
     xhr.send();
   };
+
 
 
   const insertBook = (book) => {
