@@ -7,6 +7,7 @@ function main() {
 
     // Menetapkan callback jika response sukses dan error
     xhr.onload = function () {
+      console.log("this.responseText: ", this.responseText);
       const responseJson = JSON.parse(this.responseText);
 
       if (responseJson.error) {
