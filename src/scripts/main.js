@@ -2,50 +2,107 @@ function main() {
   const baseUrl = 'https://books-api.dicoding.dev';
 
   const getBook = () => {
-    // Membuat instance dari XMLHttpRequest
-    const xhr = new XMLHttpRequest();
+    fetch(`${baseUrl}/list`)
+      .then(response => {
+        return response.json();
+      })
+      .then(responseJson => {
+        if (responseJson.error) {
+          showResponseMessage(responseJson.message);
+        } else {
+          renderAllBooks(responseJson.books);
+        }
+      })
+      .catch(error => {
+        showResponseMessage(error);
+      });
 
-    // Menetapkan callback jika response sukses dan error
-    xhr.onload = function () {
-      console.log("this.responseText: ", this.responseText);
-      const responseJson = JSON.parse(this.responseText);
+    
+    // const xhr = new XMLHttpRequest();
 
-      if (responseJson.error) {
-        showResponseMessage(responseJson.message);
-      } else {
-        renderAllBooks(responseJson.books);
-      }
-    };
+    // xhr.onload = function () {
+    //   console.log("this.responseText: ", this.responseText);
+    //   const responseJson = JSON.parse(this.responseText);
 
-    xhr.onerror = function () {
-      showResponseMessage();
-    };
+    //   if (responseJson.error) {
+    //     showResponseMessage(responseJson.message);
+    //   } else {
+    //     renderAllBooks(responseJson.books);
+    //   }
+    // };
 
-    // Membuat GET request dan menetapkan target URL
-    xhr.open('GET', `${baseUrl}/list`);
+    // xhr.onerror = function () {
+    //   showResponseMessage();
+    // };
 
-    // Mengirimkan request
-    xhr.send();
+    // xhr.open('GET', `${baseUrl}/list`);
+
+    // xhr.send();
   };
 
 
 
   const insertBook = (book) => {
-    // tuliskan kode di sini!
+    // const xhr = new XMLHttpRequest();
+
+    // xhr.onload = function () {
+    //   const responseJson = JSON.parse(this.responseText);
+
+    //   showResponseMessage(responseJson.message);
+    //   getBook();
+    // };
+
+    // xhr.onerror = function () {
+    //   showResponseMessage();
+    // };
+
+    // xhr.open('POST', `${baseUrl}/add`);
+    // xhr.setRequestHeader('Content-Type', 'application/json');
+    // xhr.setRequestHeader('X-Auth-Token', 12345);
+
+    // xhr.send(JSON.stringify(book));
   };
 
   const updateBook = (book) => {
-    // tuliskan kode di sini!
+    // const xhr = new XMLHttpRequest();
+
+    // xhr.onload = function () {
+    //   const responseJson = JSON.parse(this.responseText);
+    //   showResponseMessage(responseJson.message);
+    //   getBook();
+    // };
+ 
+    // xhr.onerror = function () {
+    //   showResponseMessage();
+    // };
+ 
+    // xhr.open('PUT', `${baseUrl}/edit/${book.id}`);
+ 
+    // xhr.setRequestHeader('Content-Type', 'application/json');
+    // xhr.setRequestHeader('X-Auth-Token', '12345');
+ 
+    // xhr.send(JSON.stringify(book));
   };
 
   const removeBook = (bookId) => {
-    // tuliskan kode di sini!
+    // const xhr = new XMLHttpRequest();
+ 
+    // xhr.onload = function () {
+    //   const responseJson = JSON.parse(this.responseText);
+    //   showResponseMessage(responseJson.message);
+    //   getBook();
+    // };
+ 
+    // xhr.onerror = function () {
+    //   showResponseMessage();
+    // };
+ 
+    // xhr.open('DELETE', `${baseUrl}/delete/${bookId}`);
+ 
+    // xhr.setRequestHeader('X-Auth-Token', '12345');
+ 
+    // xhr.send();
   };
-
-
-  
-  
-  
   
   /*
       jangan ubah kode di bawah ini ya!
